@@ -28,18 +28,18 @@ $(OBJ_PATH)%.o: $(SRC_PATH)%.c | build
 	$(CC) $(CFLAGS) -I$(INCLUDE) -c $< -o $@
 
 $(LIBFT):
-	@make -C $(LIBFT_PATH)
+	@make -C $(LIBFT_PATH) --no-print-directory
 
 build:
 	@mkdir -p $(OBJ_PATH)
 
 clean:
 	@rm -rf $(OBJ_PATH)
-	@make -C $(LIBFT_PATH) clean
+	@make -C $(LIBFT_PATH) clean --no-print-directory
 
 fclean: clean
 	@rm -f $(CLIENT) $(SERVER)
-	@make -C $(LIBFT_PATH) fclean
+	@make -C $(LIBFT_PATH) fclean --no-print-directory
 
 re: fclean all
 

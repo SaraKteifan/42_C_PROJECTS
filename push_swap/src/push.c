@@ -12,26 +12,26 @@
 
 #include "push_swap.h"
 
-void	push(t_stack **s1, t_stack **s2)
+void	push(t_stack **from, t_stack **to)
 {
 	t_stack	*tmp;
 
-	if (!(*s1))
+	if (!(*from))
 		return ;
-	tmp = (*s1);
-	(*s1) = (*s1)->next;
-	tmp->next = (*s2);
-	(*s2) = tmp;
+	tmp = (*from);
+	(*from) = (*from)->next;
+	tmp->next = (*to);
+	(*to) = tmp;
 }
 
-void	push_a(t_stack **s1, t_stack **s2)
+void	push_a(t_stack **from, t_stack **to)
 {
-	push(s1, s2);
+	push(from, to);
 	write(1, "pa\n", 3);
 }
 
-void	push_b(t_stack **s1, t_stack **s2)
+void	push_b(t_stack **from, t_stack **to)
 {
-	push(s1, s2);
+	push(from, to);
 	write(1, "pb\n", 3);
 }

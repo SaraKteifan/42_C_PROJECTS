@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 14:01:49 by skteifan          #+#    #+#             */
-/*   Updated: 2024/11/20 14:06:33 by skteifan         ###   ########.fr       */
+/*   Updated: 2024/12/14 11:54:28 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ char	*reading_file(int fd, char *repo, char *buffer)
 
 char	*get_next_line(int fd)
 {
-	static char	*repo[1024];
+	static char	*repo[1023];
 	char		*line;
 	char		*buffer;
 

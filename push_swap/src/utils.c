@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:34:44 by skteifan          #+#    #+#             */
-/*   Updated: 2025/04/17 15:34:44 by skteifan         ###   ########.fr       */
+/*   Updated: 2025/04/24 15:50:51 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	display_error(int argc, char **input)
 {
 	if (argc == 2)
 		free_input(input);
-	write(1, "Error\n", 6);
+	write(2, "Error\n", 6);
 	exit(0);
 }
 
@@ -40,4 +40,19 @@ int	count_argv(char **input)
 	while (input[i])
 		i++;
 	return (i);
+}
+
+char	**split_args(char *argv1)
+{
+	char	**input;
+
+	input = ft_split(argv1, ' ');
+	if (!input)
+		display_error(0, NULL);
+	else if (input[0] == NULL)
+	{
+		free_input(input);
+		exit(0);
+	}
+	return (input);
 }

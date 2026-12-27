@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 14:58:38 by skteifan          #+#    #+#             */
-/*   Updated: 2025/04/19 16:40:15 by skteifan         ###   ########.fr       */
+/*   Updated: 2025/04/20 12:34:05 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,10 @@
 
 char	*g_msg = NULL;
 
-void	init_msg()
+void	init_msg(void)
 {
+	if (g_msg)
+		free(g_msg);
 	g_msg = malloc(1);
 	if (!g_msg)
 	{
@@ -25,18 +27,10 @@ void	init_msg()
 	g_msg[0] = '\0';
 }
 
-void	print_msg(pid_t c_pid)
-{
-	ft_putstr_fd(g_msg, 1);
-	free (g_msg);
-	g_msg = NULL;
-	kill(client_pid, SIGUSR2);
-}
-
 char	*add_char_to_msg(char c)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
 	char	*new_msg;
 
 	i = ft_strlen(g_msg);
@@ -59,35 +53,50 @@ char	*add_char_to_msg(char c)
 	return (new_msg);
 }
 
-void	handler(int signum, siginfo_t *info,  void *ucontext)
+void	handle_char(pid_t client_pid, char c)
 {
-	(void)ucontext;
-	static int	i = 0;
-	static char	byte = 0;
+	if (c == 0)
+	{
+		ft_putstr_fd(g_msg, 1);
+		free (g_msg);
+		g_msg = NULL;
+		kill(client_pid, SIGUSR2);
+	}
+	else
+		g_msg = add_char_to_msg(c);
+}
+
+void	handler(int signum, siginfo_t *info, void *ucontext)
+{
+	static int		i = 0;
+	static char		byte = 0;
 	static pid_t	client_pid = 0;
 
-	if (!g_msg)
-		init_msg();
+	(void)ucontext;
 	if (info->si_pid)
-		client_pid = info->si_pid;
-	if (signum == SIGUSR2)
-		byte |= (1 << (7 - i));
-	i++;
-	if (i == 8)
 	{
-		if (byte == 0)
-			print_msg(client_pid);
-		else
-			g_msg = add_char_to_msg(byte);
-		i = 0;
-		byte = 0;
+		if (!g_msg || ((client_pid > 0) && (info->si_pid != client_pid)))
+		{
+			init_msg();
+			i = 0;
+			byte = 0;
+		}
+		client_pid = info->si_pid;
+		if (signum == SIGUSR2)
+			byte |= (1 << (7 - i));
+		if (++i == 8)
+		{
+			handle_char(client_pid, byte);
+			i = 0;
+			byte = 0;
+		}
+		kill(client_pid, SIGUSR1);
 	}
-	kill(client_pid, SIGUSR1);
 }
 
 int	main(void)
 {
-	pid_t	pid;
+	pid_t				pid;
 	struct sigaction	sa;
 
 	pid = getpid();

@@ -6,19 +6,22 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 17:05:47 by skteifan          #+#    #+#             */
-/*   Updated: 2025/04/21 15:32:11 by skteifan         ###   ########.fr       */
+/*   Updated: 2025/04/24 14:29:03 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*create_node(int value)
+t_stack	*create_node(int argc, char **input, t_stack **a, int value)
 {
 	t_stack	*n;
 
 	n = malloc(sizeof(t_stack));
 	if (!n)
-		return (NULL);
+	{
+		stack_clear(a);
+		display_error(argc, input);
+	}
 	n->value = value;
 	n->next = NULL;
 	return (n);
@@ -63,8 +66,8 @@ void	stack_clear(t_stack **s)
 
 int	count_stack(t_stack **s)
 {
-	int	i;
-	t_stack *tmp;
+	int		i;
+	t_stack	*tmp;
 
 	i = 0;
 	tmp = *s;

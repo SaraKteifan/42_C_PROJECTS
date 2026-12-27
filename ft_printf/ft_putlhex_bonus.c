@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/30 15:30:02 by skteifan          #+#    #+#             */
-/*   Updated: 2024/11/12 12:21:11 by skteifan         ###   ########.fr       */
+/*   Updated: 2024/12/14 11:29:54 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,13 @@ int	put_lhex_with_precision(unsigned int n, int precision, int form, int len)
 	count = 0;
 	if (precision == -1 && n == 0)
 		return (0);
+	if (form && n != 0)
+		count += put_str("0x");
 	while (len < precision)
 	{
 		count += put_char('0');
 		len++;
 	}
-	if (form && n != 0)
-		count += put_str("0x");
 	count += put_lhex(n);
 	return (count);
 }
@@ -62,9 +62,9 @@ int	put_lhex_without_left(unsigned int n, t_flags *flags, int len)
 	count = 0;
 	if (flags->precision == 0)
 	{
-		count += handle_zero_flag(flags, len);
 		if (flags->form && n != 0)
 			count += put_str("0x");
+		count += handle_zero_flag(flags, len);
 		count += put_lhex(n);
 	}
 	else
@@ -87,7 +87,10 @@ int	put_lhex_flags(unsigned int n, t_flags *flags)
 	if (flags->precision == -1 && n == 0)
 		len = 0;
 	if (flags->form && n != 0)
+	{
 		len += 2;
+		flags->precision += 2;
+	}
 	if (flags->min == 0)
 		count += put_lhex_with_precision(n, flags->precision, flags->form, len);
 	else

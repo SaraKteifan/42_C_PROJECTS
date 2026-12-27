@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:34:56 by skteifan          #+#    #+#             */
-/*   Updated: 2025/04/17 15:34:56 by skteifan         ###   ########.fr       */
+/*   Updated: 2025/04/24 14:44:14 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,25 +27,33 @@ typedef struct s_stack
 int		is_number(char *s);
 int		check_double(char **input);
 void	check_input(int argc, char **argv);
+char	**split_args(char *argv1);
 void	display_error(int argc, char **input);
 void	free_input(char **input);
 int		count_argv(char **input);
 
-t_stack	*create_node(int value);
+t_stack	*create_node(int argc, char **input, t_stack **a, int value);
 void	add_node_at_end(t_stack **stack, t_stack *node);
 void	stack_clear(t_stack **s);
-int	count_stack(t_stack **s);
+int		count_stack(t_stack **s);
 
 void	init_a(int argc, char **argv, t_stack **a);
 void	sort_stack(t_stack **a, t_stack **b);
+void	radix_sort(t_stack **a, t_stack **b, int count, int d);
+
+int		get_min(t_stack **a);
+int		get_next_min(t_stack **a, int p_min);
+int		min_position(t_stack **a, int min);
+int		get_digits(int count);
+void	indexing(t_stack **a, int count);
 
 void	swap(t_stack **s);
 void	swap_a(t_stack **s);
 void	swap_b(t_stack **s);
 void	swap_a_b(t_stack **s1, t_stack **s2);
-void	push(t_stack **s1, t_stack **s2);
-void	push_a(t_stack **s1, t_stack **s2);
-void	push_b(t_stack **s1, t_stack **s2);
+void	push(t_stack **from, t_stack **to);
+void	push_a(t_stack **from, t_stack **to);
+void	push_b(t_stack **from, t_stack **to);
 void	rotate(t_stack **s);
 void	rotate_a(t_stack **s);
 void	rotate_b(t_stack **s);

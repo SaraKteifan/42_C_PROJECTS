@@ -6,11 +6,27 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:34:29 by skteifan          #+#    #+#             */
-/*   Updated: 2025/04/17 15:34:29 by skteifan         ###   ########.fr       */
+/*   Updated: 2025/04/24 15:22:51 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	check_int(char *s)
+{
+	int	j;
+
+	j = 0;
+	while (*s && ((*s == '+') || (*s == '-')))
+		s++;
+	while (*s && (*s == '0'))
+		s++;
+	if (*s)
+		j = ft_strlen(s);
+	if (j > 10)
+		return (0);
+	return (1);
+}
 
 int	is_number(char *s)
 {
@@ -25,6 +41,8 @@ int	is_number(char *s)
 			return (0);
 		i++;
 	}
+	if (!check_int(s))
+		return (0);
 	return (1);
 }
 
@@ -56,7 +74,7 @@ void	check_input(int argc, char **argv)
 	char	**input;
 
 	if (argc == 2)
-		input = ft_split(argv[1], ' ');
+		input = split_args(argv[1]);
 	else
 		input = argv + 1;
 	i = 0;

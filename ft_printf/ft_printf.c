@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/24 11:55:40 by skteifan          #+#    #+#             */
-/*   Updated: 2024/11/12 14:38:44 by skteifan         ###   ########.fr       */
+/*   Updated: 2024/12/14 10:14:10 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,8 +85,6 @@ int	ft_printf(const char *s, ...)
 
 	i = 0;
 	count = 0;
-	if (!s)
-		return (0);
 	va_start(ap, s);
 	while (s[i] != '\0')
 	{

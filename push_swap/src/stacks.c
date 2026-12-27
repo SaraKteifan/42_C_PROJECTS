@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 15:42:53 by skteifan          #+#    #+#             */
-/*   Updated: 2025/04/17 17:22:14 by skteifan         ###   ########.fr       */
+/*   Updated: 2025/04/24 14:45:09 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,14 @@ void	init_a(int argc, char **argv, t_stack **a)
 	t_stack	*node;
 
 	if (argc == 2)
-		input = ft_split(argv[1], ' ');
+		input = split_args(argv[1]);
 	else
 		input = argv + 1;
 	i = 0;
 	count = count_argv(input);
 	while (i < count)
 	{
-		node = create_node(ft_atoi(input[i]));
+		node = create_node(argc, input, a, ft_atoi(input[i]));
 		add_node_at_end(a, node);
 		i++;
 	}

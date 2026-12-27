@@ -6,7 +6,7 @@
 /*   By: skteifan <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/30 13:21:26 by skteifan          #+#    #+#             */
-/*   Updated: 2024/11/12 12:15:53 by skteifan         ###   ########.fr       */
+/*   Updated: 2024/12/14 11:09:42 by skteifan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ int	put_num_flags(long int n, t_flags *flags)
 	if (flags->precision == -1 && n == 0)
 		len = 0;
 	if ((flags->plus || flags->space) && n >= 0)
-		len ++;
+		len++;
 	if (n < 0 && flags->precision > 0)
 		flags->precision++;
 	if (flags->min == 0)

@@ -1,9 +1,0 @@
-{
-	"files.associations": {
-		"stdlib.h": "c",
-		"libft.h": "c",
-		"signal.h": "c",
-		"unistd.h": "c",
-		"minitalk.h": "c"
-	}
-}

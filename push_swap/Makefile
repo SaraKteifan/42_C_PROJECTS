@@ -10,7 +10,7 @@ LIBFT_PATH  = lib/libft/
 LIBFT       = $(LIBFT_PATH)libft.a
 LIBFT_FLAGS = -L$(LIBFT_PATH) -lft
 
-SRC_FILES   = main handle_input utils l_lists stacks push swap rotate r_rotate sorting
+SRC_FILES   = main handle_input utils l_lists stacks push swap rotate r_rotate sorting sorting_utils radix
 SRC         = $(addprefix $(SRC_PATH), $(addsuffix .c, $(SRC_FILES)))
 OBJ         = $(addprefix $(OBJ_PATH), $(addsuffix .o, $(SRC_FILES)))
 
@@ -23,18 +23,18 @@ $(OBJ_PATH)%.o: $(SRC_PATH)%.c | build
 	$(CC) $(CFLAGS) -I$(INCLUDE) -c $< -o $@
 
 $(LIBFT):
-	@make -C $(LIBFT_PATH)
+	@make -C $(LIBFT_PATH) --no-print-directory
 
 build:
 	@mkdir -p $(OBJ_PATH)
 
 clean:
 	@rm -rf $(OBJ_PATH)
-	@make -C $(LIBFT_PATH) clean
+	@make -C $(LIBFT_PATH) clean --no-print-directory
 
 fclean: clean
 	@rm -f $(NAME)
-	@make -C $(LIBFT_PATH) fclean
+	@make -C $(LIBFT_PATH) fclean --no-print-directory
 
 re: fclean all
 
